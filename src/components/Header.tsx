@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { RELEASE } from '../config/release';
 import { type Theme } from '../hooks/useTheme';
@@ -13,9 +13,10 @@ const NAV_LINKS = [
 interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
+  onNavigateSection: (hash: string) => void;
 }
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({ theme, onToggleTheme, onNavigateSection }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const isDark = theme === 'dark';
 
@@ -38,13 +39,20 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     };
   }, [menuOpen]);
 
+  function handleSectionClick(event: MouseEvent<HTMLAnchorElement>, hash: string) {
+    event.preventDefault();
+    setMenuOpen(false);
+    onNavigateSection(hash);
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#F4EFEA]/85 backdrop-blur-md transition-colors duration-200 dark:border-white/[0.08] dark:bg-[#0B0B0D]/85">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6">
           {/* Zone 1: Single text element wordmark */}
           <a
-            href="#overview"
+            href="/#overview"
+            onClick={(e) => handleSectionClick(e, '#overview')}
             className="font-display text-xl font-bold tracking-tight text-[#060606] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#060606] dark:text-white dark:focus-visible:outline-white"
           >
             Eagle Studio
@@ -58,7 +66,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={`/${link.href}`}
+                onClick={(e) => handleSectionClick(e, link.href)}
                 className="whitespace-nowrap shrink-0 underline-offset-4 transition-colors duration-150 hover:text-[#060606] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#060606] dark:hover:text-white dark:focus-visible:outline-white"
               >
                 {link.label}
@@ -117,8 +126,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           {/* Top bar mirroring header height */}
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-black/[0.06] px-6 dark:border-white/[0.08]">
             <a
-              href="#overview"
-              onClick={() => setMenuOpen(false)}
+              href="/#overview"
+              onClick={(e) => handleSectionClick(e, '#overview')}
               className="font-display text-xl font-bold tracking-tight whitespace-nowrap"
             >
               Eagle Studio
@@ -143,8 +152,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  href={`/${link.href}`}
+                  onClick={(e) => handleSectionClick(e, link.href)}
                   className="flex items-center justify-between py-5 transition-colors hover:text-[#FF0033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#060606] dark:focus-visible:outline-white"
                 >
                   <span className="font-display text-3xl font-bold tracking-tight">
