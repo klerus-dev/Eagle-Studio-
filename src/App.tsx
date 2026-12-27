@@ -68,6 +68,15 @@ export default function App() {
     }
   }
 
+  function navigateRoute(path: string) {
+    const normalized = normalizePath(path);
+    if (normalized !== pathname) {
+      window.history.pushState({}, '', normalized);
+      setPathname(normalized);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function renderMainContent() {
     switch (pathname) {
       case '/store':
@@ -196,7 +205,10 @@ export default function App() {
 
       <main>{renderMainContent()}</main>
 
-      <Footer onNavigateSection={navigateHomeSection} />
+      <Footer
+        onNavigateSection={navigateHomeSection}
+        onNavigateRoute={navigateRoute}
+      />
     </div>
   );
 }
