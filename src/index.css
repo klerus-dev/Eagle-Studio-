@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* YouTube-inspired editorial palette */
+  --color-yt-red: #ff0033;
+  --color-yt-ink: #060606;
+  --color-yt-charcoal: #272727;
+  --color-yt-muted: #575757;
+  --color-yt-mist: #d8e2ea;
+  --color-yt-peach: #f5b487;
+  --color-yt-apricot: #f2c29f;
+  --color-yt-sand: #f4ece5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6f1ec;
+    color: #0f0f0f;
+  }
+
+  html.dark {
+    background-color: #0b0b0d;
+    color: #f4f2ef;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Flowing atmospheric hero backdrop inspired by the YouTube Premium palette */
+.yt-hero-canvas {
+  background-color: #eef2f5;
+  background-image:
+    radial-gradient(ellipse 85% 70% at 88% 8%, #f8dcc4 0%, transparent 62%),
+    radial-gradient(ellipse 75% 85% at 15% 10%, #d4e1ec 0%, transparent 64%),
+    radial-gradient(ellipse 90% 65% at 50% 96%, #f4b183 0%, rgba(244, 177, 131, 0.35) 55%, transparent 80%);
+}
+
+.dark .yt-hero-canvas {
+  background-color: #0d0d10;
+  background-image:
+    radial-gradient(ellipse 80% 68% at 88% 12%, rgba(245, 160, 108, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 80% at 14% 12%, rgba(92, 128, 160, 0.24) 0%, transparent 64%),
+    radial-gradient(ellipse 90% 65% at 48% 96%, rgba(244, 138, 86, 0.26) 0%, rgba(244, 138, 86, 0.08) 55%, transparent 82%);
+}
+
+/* Sweeping diagonal horizon wave matching the reference artwork */
+.yt-download-canvas {
+  background-color: #e4ebf0;
+  background-image:
+    radial-gradient(ellipse 70% 90% at 12% 18%, #f6bc94 0%, rgba(246, 188, 148, 0.48) 50%, transparent 78%),
+    radial-gradient(ellipse 80% 75% at 92% 85%, #d2e0ea 0%, rgba(210, 224, 234, 0.65) 55%, transparent 82%),
+    linear-gradient(135deg, #f3e6db 0%, #eaf0f4 55%, #f5cfa8 100%);
+}
+
+.dark .yt-download-canvas {
+  background-color: #141418;
+  background-image:
+    radial-gradient(ellipse 70% 90% at 12% 18%, rgba(246, 146, 92, 0.28) 0%, rgba(246, 146, 92, 0.08) 52%, transparent 80%),
+    radial-gradient(ellipse 80% 75% at 92% 85%, rgba(96, 134, 166, 0.24) 0%, rgba(96, 134, 166, 0.08) 56%, transparent 84%),
+    linear-gradient(135deg, #1b1715 0%, #12151a 55%, #1e1612 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

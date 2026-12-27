@@ -1,0 +1,6 @@
+{
+  "name": "ES27. — Eagle Studio 2027",
+  "description": "Official download site for ES27. (Eagle Studio 2027) on Android. Code, run terminal commands, and ship projects over local LAN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
