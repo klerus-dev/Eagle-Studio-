@@ -84,6 +84,15 @@ export function Footer({ onNavigateSection, onNavigateRoute }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a
+                  href="/pricing"
+                  onClick={(e) => handleRouteClick(e, '/pricing')}
+                  className={linkClass}
+                >
+                  Pricing
+                </a>
+              </li>
+              <li>
                 <a href={RELEASE.apkUrl} download={RELEASE.fileName} className={linkClass}>
                   Download APK
                 </a>

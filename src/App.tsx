@@ -10,6 +10,7 @@ import { StorePage } from './pages/StorePage';
 import { InstructionsPage } from './pages/InstructionsPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { AccountsSignInPage } from './pages/AccountsSignInPage';
+import { PricingPage } from './pages/PricingPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RELEASE } from './config/release';
 import { useTheme } from './hooks/useTheme';
@@ -22,6 +23,7 @@ function normalizePath(pathname: string): string {
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'ES27. — Download Eagle Studio 2027 for Android',
   '/store': 'Store — Eagle Studio',
+  '/pricing': 'Pricing — Eagle Studio',
   '/instructions': 'Instructions — Eagle Studio',
   '/privacy_policy': 'Privacy Policy — Eagle Studio',
   '/accounts_signin': 'Sign in — Eagle Studio',
@@ -82,6 +84,8 @@ export default function App() {
     switch (pathname) {
       case '/store':
         return <StorePage />;
+      case '/pricing':
+        return <PricingPage />;
       case '/instructions':
         return <InstructionsPage />;
       case '/privacy_policy':
@@ -209,6 +213,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onNavigateSection={navigateHomeSection}
+        onNavigateRoute={navigateRoute}
       />
 
       <main>{renderMainContent()}</main>

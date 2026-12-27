@@ -3,9 +3,10 @@ import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { RELEASE } from '../config/release';
 import { type Theme } from '../hooks/useTheme';
 
-const NAV_LINKS = [
+const NAV_LINKS: { href: string; label: string; isRoute?: boolean }[] = [
   { href: '#overview', label: 'Overview' },
   { href: '#inside', label: 'Inside ES27' },
+  { href: '/pricing', label: 'Pricing', isRoute: true },
   { href: '#install', label: 'Install' },
   { href: '#releases', label: 'Releases' },
 ];
@@ -14,9 +15,10 @@ interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
   onNavigateSection: (hash: string) => void;
+  onNavigateRoute: (path: string) => void;
 }
 
-export function Header({ theme, onToggleTheme, onNavigateSection }: HeaderProps) {
+export function Header({ theme, onToggleTheme, onNavigateSection, onNavigateRoute }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const isDark = theme === 'dark';
 
@@ -45,6 +47,22 @@ export function Header({ theme, onToggleTheme, onNavigateSection }: HeaderProps)
     onNavigateSection(hash);
   }
 
+  function handleNavClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    link: { href: string; isRoute?: boolean }
+  ) {
+    if (link.isRoute) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      event.preventDefault();
+      setMenuOpen(false);
+      onNavigateRoute(link.href);
+      return;
+    }
+    handleSectionClick(event, link.href);
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#F4EFEA]/85 backdrop-blur-md transition-colors duration-200 dark:border-white/[0.08] dark:bg-[#0B0B0D]/85">
@@ -66,8 +84,8 @@ export function Header({ theme, onToggleTheme, onNavigateSection }: HeaderProps)
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={`/${link.href}`}
-                onClick={(e) => handleSectionClick(e, link.href)}
+                href={link.isRoute ? link.href : `/${link.href}`}
+                onClick={(e) => handleNavClick(e, link)}
                 className="whitespace-nowrap shrink-0 underline-offset-4 transition-colors duration-150 hover:text-[#060606] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#060606] dark:hover:text-white dark:focus-visible:outline-white"
               >
                 {link.label}
@@ -152,8 +170,8 @@ export function Header({ theme, onToggleTheme, onNavigateSection }: HeaderProps)
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={`/${link.href}`}
-                  onClick={(e) => handleSectionClick(e, link.href)}
+                  href={link.isRoute ? link.href : `/${link.href}`}
+                  onClick={(e) => handleNavClick(e, link)}
                   className="flex items-center justify-between py-5 transition-colors hover:text-[#FF0033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#060606] dark:focus-visible:outline-white"
                 >
                   <span className="font-display text-3xl font-bold tracking-tight">

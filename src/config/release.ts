@@ -34,6 +34,22 @@ export const RELEASE = {
   sizeLabel: 'Direct Android APK',
 } as const;
 
+// Add your live PayPal payment or subscription URLs here when ready
+export const PAYPAL_CHECKOUT_LINKS = {
+  starter: {
+    monthly: '',
+    annual: '',
+  },
+  pro: {
+    monthly: '',
+    annual: '',
+  },
+  team: {
+    monthly: '',
+    annual: '',
+  },
+} as const;
+
 export const APP_SCREENS: AppScreen[] = [
   {
     id: 'home',
