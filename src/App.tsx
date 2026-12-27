@@ -10,6 +10,7 @@ import { StorePage } from './pages/StorePage';
 import { InstructionsPage } from './pages/InstructionsPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { AccountsSignInPage } from './pages/AccountsSignInPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { RELEASE } from './config/release';
 import { useTheme } from './hooks/useTheme';
 
@@ -42,7 +43,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/'];
+    document.title = ROUTE_TITLES[pathname] ?? 'Page not found — Eagle Studio';
   }, [pathname]);
 
   function navigateHomeSection(hash: string) {
@@ -87,7 +88,7 @@ export default function App() {
         return <PrivacyPolicyPage />;
       case '/accounts_signin':
         return <AccountsSignInPage />;
-      default:
+      case '/':
         return (
           <>
             {/* Hero: flowing YouTube-inspired peach/mist atmospheric canvas */}
@@ -191,6 +192,13 @@ export default function App() {
             <DownloadHub />
             <ReleasesAndFaq />
           </>
+        );
+      default:
+        return (
+          <NotFoundPage
+            attemptedPath={pathname}
+            onNavigateRoute={navigateRoute}
+          />
         );
     }
   }
